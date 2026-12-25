@@ -517,7 +517,7 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
 /* ===== CHANGE THESE THREE LINES ===== */
 const PLAY_URL = "";                          // paste your Google Play link here when the app is live
 const EMAIL    = "support@huelumen.com";   // forwarded to your Gmail by Namecheap
-const FORM_KEY = "";                          // paste your Web3Forms access key here so the form sends by itself (it is not secret)
+const FORM_KEY = "d6f4b9bf-64d5-4c3d-9946-68dd37a53645";                          // paste your Web3Forms access key here so the form sends by itself (it is not secret)
 /* ==================================== */
 const $=i=>document.getElementById(i);
 if(PLAY_URL){if(/[?&]app\b/.test(location.search))location.replace(PLAY_URL);$("dl").textContent="Scan the code with your phone’s camera to open HueLumen in Google Play. On a TV, open Google Play and search for HueLumen.";$("dlb").innerHTML='<a class="btn">Get it on Google Play</a>';$("dlb").firstChild.href=PLAY_URL;$("get").innerHTML='<a class="btn">Get it on Google Play</a><span class="soon">Free, with 14 days of Pro</span>';$("get").firstChild.href=PLAY_URL}
