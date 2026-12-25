@@ -55,8 +55,16 @@ body{background:var(--bg);color:var(--fg)}a{color:var(--acc)}:focus-visible{outl
 *{box-sizing:border-box}body{margin:0;font:400 1.0625rem/1.65 "Plus Jakarta Sans",system-ui,sans-serif}main,header,footer{width:min(720px,100% - 48px);margin-inline:auto}
 header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.brand{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:300;letter-spacing:-.02em;color:var(--fg);text-decoration:none}.brand b{font-weight:800}.brand img{width:40px;border-radius:10px}
 h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.035em;margin:48px 0 8px}h2{font-size:1.3rem;letter-spacing:-.01em;margin:36px 0 6px}p{margin:0 0 10px}ul{margin:0 0 10px;padding-left:22px}li{margin:5px 0}.when{color:var(--fg2);margin-bottom:28px}a{text-underline-offset:.2em}
-footer{display:flex;flex-wrap:wrap;gap:8px 26px;padding:28px 0 56px;margin-top:56px;border-top:1px solid var(--line)}</style></head>
-<body><header><a class="brand" href="/"><img src="/logo.png" alt=""><span>Hue<b>Lumen</b></span></a><span data-sun></span></header>
+footer{display:flex;flex-wrap:wrap;gap:8px 26px;padding:28px 0 56px;margin-top:56px;border-top:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;gap:14px;padding:14px 0}header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px)}
+html{overflow-x:clip}.brand{margin-right:auto}
+.back{display:inline-flex;align-items:center;gap:9px;flex:none;min-height:44px;padding:0 20px 0 14px;border-radius:99px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none}.back:hover{background:color-mix(in srgb,var(--acc) 82%,var(--fg))}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,.8,.25,1.2)}.back:hover svg{transform:translateX(-5px)}
+.end{margin-top:48px}h1{margin-top:36px}
+@media(max-width:480px){header .long{display:none}header{gap:12px}header .back{padding-right:16px}}@media(max-width:360px){header .brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.back svg{transition:none}}
+</style></head>
+<body><header><a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Back<span class="long"> to home</span></span></a><a class="brand" href="/"><img src="/logo.png" alt=""><span>Hue<b>Lumen</b></span></a><span data-sun></span></header>
 <main><h1>Privacy policy</h1><p class="when">HueLumen, 25 December 2026</p>
 <p>In short: we collect nothing. There are no adverts, no analytics and no account with us. What you enter stays on your device, and leaves it only as section 3 describes.</p>
 <h2>1. Who is responsible</h2>
@@ -105,5 +113,5 @@ footer{display:flex;flex-wrap:wrap;gap:8px 26px;padding:28px 0 56px;margin-top:5
 <p>huelumen.com has no adverts, no analytics and no cookies of ours. If you choose day, night or a colour, your browser remembers it on your own device. The site is hosted by GitHub, which can see your internet address when you visit, under its own privacy policy. </p>
 <p>Contact form: when you send it, your name, e-mail address and message reach us by e-mail through Web3Forms, a form service, which keeps a copy for a limited time, three years at most. A captcha by hCaptcha checks that you are a person. It loads only when you start to fill in the form, and it can see your internet address and set a cookie for that check. Each works under its own privacy policy. We use what you send only to answer you. If you would rather not use the form, write to <a href="mailto:support@huelumen.com">support@huelumen.com</a> yourself.</p>
 <h2>11. Changes</h2>
-<p>When this policy changes, the new text appears in the app and at huelumen.com/privacy.</p></main>
-<footer><a href="/">Home</a><a href="/terms/">Terms of use</a><a href="mailto:support@huelumen.com">support@huelumen.com</a></footer></body></html>
+<p>When this policy changes, the new text appears in the app and at huelumen.com/privacy.</p><p class="end"><a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Back to home</span></a></p></main>
+<footer><a href="/">Home</a><a href="/terms/">Terms of use</a><a href="/#contact">Contact</a></footer><script>document.querySelectorAll(".back").forEach(a=>a.addEventListener("click",e=>{let r;try{r=new URL(document.referrer)}catch{}if(r&&r.origin===location.origin&&r.pathname==="/"&&history.length>1&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();history.back()}}))</script></body></html>

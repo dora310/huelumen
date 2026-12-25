@@ -486,14 +486,13 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
   <details><summary>My channels won’t load or play</summary><p>First check that your internet works and your subscription is still active. Then check the server address, username and password against what your provider sent you. If only some channels fail, the problem is usually with the provider. If everything looks right, report it below.</p></details>
   <details><summary>I bought Pro, but the app says Lite</summary><p>Open the HueLumen Pro page in the app and choose “Restore purchase”. Use the same Google account that you bought it with. This also brings Pro to your other devices.</p></details>
   <details><summary>What happens after the 14-day trial?</summary><p>The app goes back to Lite. Nothing is charged, and everything you set up stays. You can buy Pro whenever you like.</p></details>
-  <details><summary>How do I get a refund?</summary><p>Ask Google Play under its refund policy, or write to us. The <a href="/terms/">terms of use</a> explain your rights.</p></details>
+  <details><summary>How do I get a refund?</summary><p>Ask Google Play under its refund policy, or <a href="#contact">write to us</a>. The <a href="/terms/">terms of use</a> explain your rights.</p></details>
  </div>
 </div></section>
 <section id="contact"><div class="wrap split">
  <div><h2>Ask a question or report a fault</h2>
-  <p class="intro" id="how">Fill this in and we’ll put it into an email for you to send. Nothing is sent from this page itself.</p>
-  <p class="note">Leave out your subscription login and playlist link. We never need them.</p>
-  <p class="intro">Or write to <a class="mail" href="mailto:support@huelumen.com">support@huelumen.com</a></p></div>
+  <p class="intro" id="how">Send us a message from here. We answer by email.</p>
+  <p class="note">Leave out your subscription login and playlist link. We never need them.</p></div>
  <form id="f" novalidate>
   <fieldset class="full"><legend>What is it about?</legend><div class="pick"><label><input type="radio" name="kind" value="Fault" checked>A fault</label><label><input type="radio" name="kind" value="Question">A question</label></div></fieldset>
   <div class="direct"><label for="nm">Your name <span class="hint">If you like</span></label><input type="text" id="nm" autocomplete="name"></div>
@@ -505,7 +504,7 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
   <label class="pot" aria-hidden="true">Leave this empty<input type="checkbox" id="pot" tabindex="-1"></label>
   <div class="full direct" id="cap"></div>
   <p class="full direct hint">Your message reaches us through Web3Forms, and hCaptcha checks that you’re a person. See the <a href="/privacy/">privacy policy</a>.</p>
-  <div class="full send"><button class="btn dark" type="submit" id="go">Open the email</button><button class="btn line" type="button" id="copy">Copy the message</button></div>
+  <div class="full send"><button class="btn dark" type="submit" id="go">Send message</button></div>
   <p class="full" id="say" role="status"></p>
  </form>
  <div class="sent" id="sent" tabindex="-1"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="var(--acc)"/><path d="M29 50l13 13 26-28" fill="none" stroke="var(--on)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Message sent</h3><p>We’ll answer at the email address you gave.</p><button class="btn line" type="button" id="more">Send another message</button></div>
@@ -514,9 +513,8 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
 </main>
 <footer><div class="wrap"><p><span class="name" >Hue<b>Lumen</b></span> is made by Bigben team, United Kingdom. The channels and programmes in the demo are made up.</p><nav aria-label="Legal"><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></nav></div></footer>
 <script>
-/* ===== CHANGE THESE THREE LINES ===== */
+/* ===== CHANGE THESE TWO LINES ===== */
 const PLAY_URL = "";                          // paste your Google Play link here when the app is live
-const EMAIL    = "support@huelumen.com";   // forwarded to your Gmail by Namecheap
 const FORM_KEY = "d6f4b9bf-64d5-4c3d-9946-68dd37a53645";                          // paste your Web3Forms access key here so the form sends by itself (it is not secret)
 /* ==================================== */
 const $=i=>document.getElementById(i);
@@ -524,7 +522,6 @@ if(PLAY_URL){if(/[?&]app\b/.test(location.search))location.replace(PLAY_URL);$("
 if(!PLAY_URL&&/[?&]app\b/.test(location.search))addEventListener("load",()=>$("download").scrollIntoView());
 const drop=$("drop"),pb=$("paint"),openDrop=y=>{drop.classList.toggle("on",y);pb.setAttribute("aria-expanded",y)};pb.onclick=e=>{e.stopPropagation();openDrop(!drop.classList.contains("on"))};
 document.addEventListener("click",e=>{if(!drop.contains(e.target))openDrop(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drop.classList.contains("on")){openDrop(false);pb.focus()}});
-document.querySelectorAll(".mail").forEach(a=>{a.href="mailto:"+EMAIL;a.textContent=EMAIL});
 const L=$("lights"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 $("again").onclick=()=>{L.classList.remove("meet");void L.offsetWidth;L.classList.add("meet")};
 if(!calm&&matchMedia("(hover:hover)").matches)document.querySelector(".hero").addEventListener("pointermove",e=>{
@@ -541,19 +538,18 @@ const live=!!FORM_KEY,go1=$("go"),tell=t=>$("say").textContent=t;let capId=null,
 if(live){f.classList.add("live");go1.textContent="Send message";$("how").textContent="Send us a message from here. We answer by email."}
 /* the captcha loads only when someone starts to use the form */
 function captcha(){if(!live||capAsked)return;capAsked=true;window.capReady=()=>{capId=hcaptcha.render("cap",{sitekey:"50b2fe65-b00b-4b9e-ad62-3ba471098be2",theme:Look.day()?"light":"dark",callback:()=>tell(""),"expired-callback":()=>tell("The check ran out. Tick it again.")})};
- const c=document.createElement("script");c.src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=capReady";c.async=true;c.onerror=()=>{capAsked=false;tell("The captcha couldn’t load. Check your connection, or write to "+EMAIL+".")};document.head.append(c)}
+ const c=document.createElement("script");c.src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=capReady";c.async=true;c.onerror=()=>{capAsked=false;tell("The captcha couldn’t load. Check your connection and any ad blocker, then reload the page.")};document.head.append(c)}
 f.addEventListener("focusin",captcha);
 f.onsubmit=async e=>{e.preventDefault();const t=make();if(!t)return;
- if(!live){location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(t.s)}&body=${encodeURIComponent(t.b.replace(/\n/g,"\r\n"))}`;return tell("Press Send in your email app. If no email opened, choose “Copy the message” instead.")}
  const m=$("em");if(!m.value.trim()||!m.checkValidity()){tell("Enter your email address, so we can answer.");return m.focus()}
  captcha();const tok=capId!==null&&window.hcaptcha?hcaptcha.getResponse(capId):"";if(!tok)return tell("Tick the captcha box above first.");
  go1.disabled=true;go1.textContent="Sending…";tell("");
  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:FORM_KEY,subject:t.s,from_name:"HueLumen website",name:$("nm").value.trim()||"Not given",email:m.value.trim(),replyto:m.value.trim(),message:t.b,botcheck:$("pot").checked,"h-captcha-response":tok})}),j=await r.json();
   if(!r.ok||!j.success)throw 0;f.reset();f.classList.remove("isq");f.style.display="none";$("sent").classList.add("on");$("sent").focus({preventScroll:true})}
- catch{tell("The message wasn’t sent. Try again, or choose “Copy the message” and email it to "+EMAIL+".")}
+ catch{tell("The message wasn’t sent. Wait a minute and try again. Your text is still here.")}
  hcaptcha.reset(capId);go1.disabled=false;go1.textContent="Send message"};
 $("more").onclick=()=>{$("sent").classList.remove("on");f.style.display="";$("ml").textContent="What went wrong, and what were you doing?";$("msg").focus()};
-$("copy").onclick=async()=>{const t=make();if(!t)return;try{await navigator.clipboard.writeText(t.b);$("say").textContent="Copied. Paste it into an email to "+EMAIL}catch{$("msg").select();$("say").textContent="Your browser blocked copying. Copy the text by hand and email it to "+EMAIL}};
+
 
 /* ---------- the demo app ---------- */
 (()=>{
