@@ -363,7 +363,28 @@ footer{background:var(--bg);color:var(--fg2)}footer a{color:var(--fg)}
 .glider.on{opacity:1}.glider.toR{transition:right .3s cubic-bezier(.3,.8,.25,1),left .5s .07s cubic-bezier(.3,.9,.25,1.08),opacity .25s}.glider.toL{transition:left .3s cubic-bezier(.3,.8,.25,1),right .5s .07s cubic-bezier(.3,.9,.25,1.08),opacity .25s}.glider.now{transition:opacity .25s}
 .glider.press{animation:press .32s ease-out}@keyframes press{40%{transform:scale(.93,.86)}}
 @media(min-width:1001px){.bar{position:fixed;z-index:60;top:0;left:0;right:0;flex-wrap:nowrap;padding:12px max(24px,calc((100vw - 1120px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}.hero{margin-top:74px}.stick{padding-top:66px}}
-@media(max-width:1000px){.bar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}}
+.burger{display:none}.scrim{display:none}
+@media(max-width:1000px){
+.bar{position:fixed;z-index:60;top:0;left:0;right:0;flex-wrap:nowrap;gap:12px;padding:10px 24px;min-height:62px}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px)}
+.hero{margin-top:66px}.stick{padding-top:54px}.tools{gap:12px}.drop{right:0}
+.burger{all:unset;box-sizing:border-box;display:block;position:relative;z-index:4;width:44px;height:44px;margin-right:-8px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.burger:focus-visible{outline:3px solid var(--acc)}
+.burger i{position:absolute;left:10px;width:24px;height:2.5px;border-radius:2px;background:var(--fg);top:21px;transition:transform .42s cubic-bezier(.3,.8,.25,1.15),opacity .2s,width .3s}
+.burger i:nth-child(1){transform:translateY(-7.5px)}.burger i:nth-child(3){transform:translateY(7.5px);width:16px}
+.burger[aria-expanded=true] i:nth-child(1){transform:rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0;transform:translateX(14px)}.burger[aria-expanded=true] i:nth-child(3){transform:rotate(-45deg);width:24px}
+.scrim{display:block;position:fixed;inset:0;height:100vh;height:100dvh;z-index:1;background:#05070C99;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.scrim.on{opacity:1;visibility:visible}
+.bar nav,.bar nav#nav{position:fixed;z-index:3;order:0;top:0;right:0;height:100vh;height:100dvh;width:min(320px,82vw);flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:6px;padding:86px 16px 24px;border-radius:32px 0 0 32px;box-shadow:-24px 0 70px #0007,inset 0 0 0 1px var(--line);touch-action:none;transform:translateX(104%);visibility:hidden;transition:transform .5s cubic-bezier(.25,.85,.25,1.03),visibility .5s}
+.bar nav#nav.on{transform:none;visibility:visible}
+.bar nav a,.bar nav a:hover{padding:14px 22px;font-size:1.2rem;transform:translateX(46px);opacity:0;transition:color .25s,transform .5s cubic-bezier(.25,.85,.25,1.1),opacity .3s;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bar nav.on a{transform:none;opacity:1;transition-delay:0s,calc(.08s + var(--n)*.055s),calc(.08s + var(--n)*.055s)}
+.glider,.glider.toR,.glider.toL{left:16px;right:16px;top:var(--t,86px);bottom:var(--b,50%)}
+.glider{transition:top .5s cubic-bezier(.3,.8,.25,1),bottom .5s cubic-bezier(.3,.8,.25,1),opacity .25s}
+.glider.toR{transition:bottom .3s cubic-bezier(.3,.8,.25,1),top .5s .08s cubic-bezier(.3,.9,.25,1.08),opacity .25s}.glider.toL{transition:top .3s cubic-bezier(.3,.8,.25,1),bottom .5s .08s cubic-bezier(.3,.9,.25,1.08),opacity .25s}.glider.now{transition:opacity .25s}
+html.held{overflow:hidden}}
+@media(max-width:380px){.brand{font-size:1.25rem;gap:4px}.bar{padding-inline:16px;gap:8px}.drop{width:calc(100vw - 32px)}}@media(max-width:350px){.brand{font-size:1.05rem;gap:2px}.brand svg{width:38px;height:38px}.tools{gap:8px}.sun{zoom:.85}}
+@media(max-width:620px) and (max-height:720px){.stick{min-height:0}.tour{gap:10px}.tour .say h2,.ctl span{display:none}.ctl{margin-top:6px}.steps .on p span{padding-bottom:4px}.steps p{font-size:.95rem;line-height:1.45}.rem{padding:7px 18px}.pad{zoom:.86}}
+@media(max-width:1000px) and (max-height:470px){.bar nav#nav{padding-top:62px;gap:0}.bar nav a{padding:10px 22px;font-size:1.05rem}}
 /* the Pro ring: colours circle round it */
 .plans .pro::before{display:none}
 .ring,.halo{position:absolute;overflow:hidden;border-radius:28px}.ring{inset:0;z-index:-2}.halo{inset:-10px;z-index:-3;border-radius:38px;filter:blur(24px);opacity:.6}
@@ -380,7 +401,7 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
 .btn[disabled]{opacity:.55;cursor:default}
 .sent{display:none;text-align:center;padding:48px 0}.sent svg{width:96px;overflow:visible}.sent h3{font-size:1.7rem;margin-top:18px}.sent p{color:var(--fg2);margin:6px 0 22px}.sent.on{display:block}
 .sent.on circle{animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}.sent.on path{stroke-dasharray:60;animation:draw .5s .35s ease-out both}@keyframes pop{from{transform:scale(0)}}@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}.sent circle{transform-origin:48px 48px}
-@media(prefers-reduced-motion:reduce){.ring::before,.halo::before,.sent *{animation:none!important}.glider,.sun,.sun *,.sun::before,.sun::after,.drop{transition:none!important}html{scroll-behavior:auto}.meet *{animation:none!important}.lamp{transition:none}}
+@media(prefers-reduced-motion:reduce){.ring::before,.halo::before,.sent *{animation:none!important}.glider,.burger i,.scrim,.bar nav#nav,.bar nav a,.sun,.sun *,.sun::before,.sun::after,.drop{transition:none!important}html{scroll-behavior:auto}.meet *{animation:none!important}.lamp{transition:none}}
 </style>
 </head>
 <body>
@@ -405,8 +426,9 @@ form:not(.live) .direct{display:none}.pot{position:absolute;left:-9999px}#cap{mi
  <div class="wrap">
   <div class="bar">
    <a class="brand" href="#top" id="top"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="mix"><circle cx="50" cy="38" r="21" fill="#FF3D6E"/><circle cx="39.6" cy="56" r="21" fill="#2FE08F"/><circle cx="60.4" cy="56" r="21" fill="#3F7BFF"/></g><path d="M45.5 42.5V57.5L58 50Z" fill="#0E1018"/></svg><span class="name">Hue<b>Lumen</b></span></a>
+   <div class="scrim" id="scrim"></div>
    <nav aria-label="Main" id="nav"><span class="glider"></span><a href="#app">See it work</a><a href="#pro">Lite and Pro</a><a href="#download">Download</a><a href="#help">Help</a><a href="#contact">Report a fault</a></nav>
-   <div class="tools"><button class="paint" id="paint" type="button" aria-label="Colours" aria-expanded="false" aria-controls="drop"></button><span data-sun></span>
+   <div class="tools"><button class="paint" id="paint" type="button" aria-label="Colours" aria-expanded="false" aria-controls="drop"></button><span data-sun></span><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <div class="drop" id="drop"><p>Colour <span class="cname"></span></p><div class="cg" data-cols></div><label class="sysl"><input type="checkbox" class="sys">Day or night: same as this device</label></div></div>
   </div>
   <div class="hero">
@@ -626,16 +648,26 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
 (()=>{const nav=$("nav"),G=nav.querySelector(".glider"),A=[...nav.querySelectorAll("a")],still=calm;let cur=null,busy=0,raf=0,pos=-1;
  function glide(a){A.forEach(x=>x.classList.toggle("lit",x===a));if(!a){G.classList.remove("on");pos=-1;return}
   const i=A.indexOf(a),fresh=!G.classList.contains("on");G.classList.toggle("now",fresh||still);G.classList.toggle("toR",!fresh&&!still&&i>pos);G.classList.toggle("toL",!fresh&&!still&&i<pos);pos=i;
-  G.style.setProperty("--l",a.offsetLeft+"px");G.style.setProperty("--r",nav.scrollWidth-a.offsetLeft-a.offsetWidth+"px");G.classList.add("on");
-  if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:still?"auto":"smooth"})}
- const to=a=>{const e=$(a.hash.slice(1)),y=e.getBoundingClientRect().top+scrollY;return Math.min(document.documentElement.scrollHeight-innerHeight,e.id==="app"?y+2:e.id==="contact"||e.id==="help"?y:y+(innerWidth>1000?-30:20))};
+  G.style.setProperty("--l",a.offsetLeft+"px");G.style.setProperty("--r",nav.scrollWidth-a.offsetLeft-a.offsetWidth+"px");G.style.setProperty("--t",a.offsetTop+"px");G.style.setProperty("--b",nav.clientHeight-a.offsetTop-a.offsetHeight+"px");G.classList.add("on");}
+ const to=a=>{const e=$(a.hash.slice(1)),y=e.getBoundingClientRect().top+scrollY;return Math.min(document.documentElement.scrollHeight-innerHeight,e.id==="app"?y+2:e.id==="contact"||e.id==="help"?y:y+(innerWidth>1000?-30:-8))};
  function travel(a){const y0=scrollY,y1=to(a),T=Math.min(1500,700+Math.abs(y1-y0)*.12),t0=performance.now(),id=busy;(function run(n){if(id!==busy)return;const t=Math.min(1,(n-t0)/T),k=t<.5?4*t*t*t:1-(-2*t+2)**3/2;scrollTo({top:y0+(y1-y0)*k,behavior:"instant"});if(t<1)raf=requestAnimationFrame(run);else{cur=a;setTimeout(()=>{if(id===busy)busy=0},120)}})(t0)}
- let n=0;function visit(a){busy=++n;const id=busy;cur=a;glide(a);history.replaceState(null,"",a.hash);if(still){scrollTo({top:to(a),behavior:"instant"});busy=0;return}
-  setTimeout(()=>{if(id===busy){G.classList.add("press");setTimeout(()=>G.classList.remove("press"),330)}},470);setTimeout(()=>{if(id===busy)travel(a)},860)}
+ let n=0;function visit(a){busy=++n;const id=busy;cur=a;glide(a);history.replaceState(null,"",a.hash);if(still){menu(false);scrollTo({top:to(a),behavior:"instant"});busy=0;return}
+  setTimeout(()=>{if(id===busy){G.classList.add("press");setTimeout(()=>G.classList.remove("press"),330)}},470);setTimeout(()=>{if(id!==busy)return;if(!open)return travel(a);menu(false);setTimeout(()=>{if(id===busy)travel(a)},300)},860)}
+ /* three lines: the menu comes in from the side, and the pill runs down to where you are */
+ let open=false,drag=null;const B=$("burger"),S=$("scrim");A.forEach((a,i)=>a.style.setProperty("--n",i));
+ function menu(y){if(y===open)return;open=y;nav.classList.toggle("on",y);S.classList.toggle("on",y);B.setAttribute("aria-expanded",y);B.setAttribute("aria-label",y?"Close menu":"Menu");document.documentElement.classList.toggle("held",y);
+  if(y){openDrop(false);const goal=cur||A[0];if(still)return glide(goal);glide(null);glide(goal===A[0]?A[A.length-1]:A[0]);setTimeout(()=>{if(open&&!busy&&!drag)glide(goal)},430)}else if(!busy)glide(cur)}
+ B.onclick=()=>{busy=0;menu(!open);if(open)setTimeout(()=>open&&B.matches(":focus-visible")&&A[0].focus(),60)};S.onclick=()=>menu(false);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){menu(false);B.focus()}});matchMedia("(min-width:1001px)").addEventListener("change",()=>{menu(false);requestAnimationFrame(()=>{const a=cur;glide(null);glide(a)})});
+ /* a finger can slide up and down the list; let go to choose */
+ const under=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);return x&&A.find(a=>a.contains(x))};
+ nav.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!open)return;drag={from:under(e),y:e.clientY,moved:false};if(drag.from)glide(drag.from)});
+ nav.addEventListener("pointermove",e=>{if(!drag)return;if(Math.abs(e.clientY-drag.y)>10)drag.moved=true;const a=under(e);if(drag.moved&&a&&A[pos]!==a)glide(a)});
+ nav.addEventListener("pointerup",e=>{if(!drag)return;const d=drag,a=under(e);drag=null;if(a&&a!==d.from)visit(a);else if(!a&&!busy)glide(cur||A[0])});nav.addEventListener("pointercancel",()=>{drag=null});
  document.addEventListener("click",e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=A.find(x=>x.hash===l.hash);if(a){e.preventDefault();visit(a)}else if(l.hash==="#top"){e.preventDefault();busy=0;cur=null;glide(null);history.replaceState(null,"",location.pathname);scrollTo({top:0,behavior:still?"auto":"smooth"})}});
  A.forEach(a=>{a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!busy)glide(a)});a.addEventListener("focus",()=>{if(!busy&&a.matches(":focus-visible"))glide(a)})});
- nav.addEventListener("pointerleave",()=>{if(!busy)glide(cur)});nav.addEventListener("focusout",()=>{if(!busy&&!nav.matches(":hover"))glide(cur)});
- ["wheel","touchstart"].forEach(k=>addEventListener(k,()=>{if(busy){busy=0;spy()}},{passive:true}));
+ nav.addEventListener("pointerleave",e=>{if(!busy&&e.pointerType==="mouse")glide(cur||(open?A[0]:null))});nav.addEventListener("focusout",()=>{if(!busy&&!open&&!nav.matches(":hover"))glide(cur)});
+ ["wheel","touchstart"].forEach(k=>addEventListener(k,()=>{if(busy&&!open){busy=0;spy()}},{passive:true}));
  function spy(){if(busy)return;let a=null;for(const x of A)if($(x.hash.slice(1)).getBoundingClientRect().top<=innerHeight*.42)a=x;if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)a=A[A.length-1];if(a!==cur){cur=a;if(!nav.matches(":hover"))glide(a)}}
  addEventListener("scroll",spy,{passive:true});addEventListener("resize",()=>{const a=A[pos];if(a){pos=A.indexOf(a);glide(a)}});document.fonts.ready.then(()=>{cur=null;spy()})})();
 
